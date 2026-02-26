@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tableau Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="toggle-container">
+    <button class="toggle-btn" onclick="toggleMode()">Toggle Mode</button>
+</div>
+{% if session.get('user_id') %}
+<div class="main-container">
+
+    <div class="sidebar">
+        <h2>Analytics</h2>
+        <a href="/">Home</a>
+        <a href="/dashboard1">Dashboard 1</a>
+        <a href="/dashboard2">Dashboard 2</a>
+        <a href="/story">Story</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="content">
+{% endif %}
+
+        {% block content %}{% endblock %}
+
+{% if session.get('user_id') %}
+    </div>
+</div>
+{% endif %}
+<script>
+function toggleMode() {
+    document.body.classList.toggle("dark-mode");
+    localStorage.setItem("mode",
+        document.body.classList.contains("dark-mode") ? "dark" : "light");
+}
+
+window.onload = function() {
+    if(localStorage.getItem("mode") === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="home-container">
+    <div class="home-card">
+        <h1>📊 Tableau Analytics Dashboard</h1>
+        <p>
+            Explore interactive visual insights on Heart Disease Analysis.
+            Use the sidebar to navigate between dashboards and story views.
+        </p>
+
+        <div class="home-buttons">
+            <a href="{{ url_for('dashboard1') }}" class="home-btn">Dashboard 1</a>
+            <a href="{{ url_for('dashboard2') }}" class="home-btn">Dashboard 2</a>
+            <a href="{{ url_for('story') }}" class="home-btn">Story</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
